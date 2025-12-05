@@ -285,6 +285,22 @@ class AboutPage(Page):
     ]
 
 
+class TarifsPage(Page):
+    # Champs pour les tarifs
+    tarifs_intro = RichTextField(blank=True, features=['bold', 'italic'])
+    tarif_heure = RichTextField(blank=True, features=['bold', 'italic'])
+    tarif_journee = RichTextField(blank=True, features=['bold', 'italic'])
+    tarif_mensuel = RichTextField(blank=True, features=['bold', 'italic'])
+
+    # Panels pour l'admin
+    content_panels = Page.content_panels + [
+        FieldPanel('tarifs_intro'),
+        FieldPanel('tarif_heure'),
+        FieldPanel('tarif_journee'),
+        FieldPanel('tarif_mensuel'),
+    ]
+
+
 # ============================================================
 # 5) Champs des formulaires (Wagtail Forms) pour la page Contact
 # ============================================================

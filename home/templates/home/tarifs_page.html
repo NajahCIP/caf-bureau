@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags %}
+
+{% block body_class %}template-tarifspage{% endblock %}
+
+{% block content %}
+<style>
+        .tarifs {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .tarif-card {
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 8px;
+        flex: 1;
+        max-width: 300px;
+        text-align: center;
+    }
+
+    .tarif-card.popular {
+        border-color: #ff8c00;
+        position: relative;
+    }
+
+    .popular-badge {
+        background-color: #ff8c00;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 4px;
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+</style>
+
+
+    <div class="container">
+        <h1>Nos Tarifs</h1>
+        <p>{{ page.tarifs_intro|richtext }}</p>
+
+        <div class="tarifs">
+            <div class="tarif-card">
+                <h3>À la carte</h3>
+                {{ page.tarif_heure|richtext }}
+            </div>
+
+            <div class="tarif-card popular">
+                <div class="popular-badge">Plus populaire</div>
+                <h3>Journée</h3>
+                {{ page.tarif_journee|richtext }}
+            </div>
+
+            <div class="tarif-card">
+                <h3>Mensuel</h3>
+                {{ page.tarif_mensuel|richtext }}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
